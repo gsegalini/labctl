@@ -216,14 +216,14 @@ cheap = "claude-haiku-5-5"
 experimenter = "claude-haiku-5-5"
 
 [codex]             # bare model ids
-frontier = "gpt-6.2-astra"
-frontier_effort = "high"
-strong = "gpt-6.2-sol"
+frontier = "gpt-6.3-astra"
+frontier_effort = "xhigh"
+strong = "gpt-6.3-astra"
 strong_effort = "high"
-cheap = "gpt-6.1-terra"
-cheap_effort = "high"
-experimenter = "gpt-6.1-terra"
-experimenter_effort = "high"   # TIER_effort: reasoning effort, codex only
+cheap = "gpt-6.3-astra"
+cheap_effort = "medium"
+experimenter = "gpt-6.3-astra"
+experimenter_effort = "medium"   # TIER_effort: reasoning effort, codex only
 
 [opencode]          # provider/model, as listed by `opencode models`
 frontier = "opencode-go/gemini-4-argon-contributor"
@@ -238,7 +238,7 @@ opencode defaults use the `opencode-go/` provider for every tier; override
 `[opencode]` if your installation uses another provider.
 
 `TIER_effort` sets a tier's reasoning effort for codex (`model_reasoning_effort`);
-without it the model's default applies. gpt-6.1-terra defaults to `low`.
+without it the model's default applies.
 
 The model and effort are fixed where they are used: `install` writes them into
 the role files, and `labctl run --brief` records the experimenter's model and

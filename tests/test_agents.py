@@ -133,8 +133,8 @@ def test_lazy_start_then_resume(root, tmp_path, fake_agents, monkeypatch, h, exp
                                           in_git=False)[0]
     if h == "codex":
         for call in (first, second):
-            assert call["argv"][call["argv"].index("-m") + 1] == "gpt-6.1-terra"
-            assert 'model_reasoning_effort="high"' in call["argv"]  # terra's default is low
+            assert call["argv"][call["argv"].index("-m") + 1] == "gpt-6.3-astra"
+            assert 'model_reasoning_effort="medium"' in call["argv"]
             assert 'approval_policy="on-request"' in call["argv"]
             assert 'approvals_reviewer="auto_review"' in call["argv"]
     brief_at = first["prompt"].index(f"Brief for labctl run {d.name}:")
@@ -180,7 +180,7 @@ def test_manager_delivery_uses_resume(root, tmp_path, fake_agents):
     e = ev(d, "exit", code=0, check=None, ok=True)
     agents.deliver_turn(d, e["seq"])
     [call] = fake_agents()
-    assert call["argv"] == harness.resume("codex", "mgr-7", "", model=model_for("codex", "frontier"), effort="high", in_git=False)[0]
+    assert call["argv"] == harness.resume("codex", "mgr-7", "", model=model_for("codex", "frontier"), effort="xhigh", in_git=False)[0]
     assert call["prompt"].startswith("[labctl wake] source=supervisor")
 
 
@@ -361,7 +361,7 @@ def test_attach(root, tmp_path, fake_agents):
     assert main(["attach", "att"]) == 0
     manager, experimenter = fake_agents()
     assert manager["argv"] == ["opencode", "-s", "ses_m"]
-    assert experimenter["argv"] == ["codex", "resume", "-m", "gpt-6.1-terra", "-c", 'model_reasoning_effort="high"',
+    assert experimenter["argv"] == ["codex", "resume", "-m", "gpt-6.3-astra", "-c", 'model_reasoning_effort="medium"',
                                     "thread-9"]
     assert experimenter["cwd"] == str(tmp_path)
     plain = run_with(root, tmp_path, name="plain")
