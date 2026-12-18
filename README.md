@@ -220,10 +220,10 @@ frontier = "gpt-6.3-astra"
 frontier_effort = "xhigh"
 strong = "gpt-6.3-astra"
 strong_effort = "high"
-cheap = "gpt-6.3-astra"
+cheap = "gpt-6.2-sol"
 cheap_effort = "medium"
-experimenter = "gpt-6.3-astra"
-experimenter_effort = "medium"   # TIER_effort: reasoning effort, codex only
+experimenter = "gpt-6.2-sol"
+experimenter_effort = "high"   # TIER_effort: reasoning effort, codex only
 
 [opencode]          # provider/model, as listed by `opencode models`
 frontier = "opencode-go/gemini-4-argon-contributor"

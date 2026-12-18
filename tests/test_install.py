@@ -93,20 +93,21 @@ def test_user_config_overrides_per_key(tmp_path, monkeypatch):
 
 
 def test_codex_model_defaults():
-    for tier, effort in (("frontier", "xhigh"), ("strong", "high"), ("cheap", "medium")):
+    for tier, effort in (("frontier", "xhigh"), ("strong", "high")):
         assert model_for("codex", tier) == "gpt-6.3-astra"
         assert effort_for("codex", tier) == effort
+    assert (model_for("codex", "cheap"), effort_for("codex", "cheap")) == ("gpt-6.2-sol", "medium")
 
 
 def test_experimenter_tier_and_effort(tmp_path, monkeypatch):
-    assert (model_for("codex", "experimenter"), effort_for("codex", "experimenter")) == ("gpt-6.3-astra", "medium")
+    assert (model_for("codex", "experimenter"), effort_for("codex", "experimenter")) == ("gpt-6.2-sol", "high")
     assert effort_for("claude", "experimenter") is None
     meta, _ = parse_agent("codex", install("codex", tmp_path / "a")[1])
-    assert (meta["name"], meta["model_reasoning_effort"]) == ("experimenter", "medium")
+    assert (meta["name"], meta["model_reasoning_effort"]) == ("experimenter", "high")
     config = tmp_path / "config.toml"
     config.write_text('[codex]\nexperimenter_effort = "xhigh"\n')
     monkeypatch.setenv("LABCTL_CONFIG", str(config))
-    assert (model_for("codex", "experimenter"), effort_for("codex", "experimenter")) == ("gpt-6.3-astra", "xhigh")
+    assert (model_for("codex", "experimenter"), effort_for("codex", "experimenter")) == ("gpt-6.2-sol", "xhigh")
 
 
 def test_codex_prompt_with_awkward_text_round_trips(tmp_path):

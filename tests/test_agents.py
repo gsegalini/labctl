@@ -133,8 +133,8 @@ def test_lazy_start_then_resume(root, tmp_path, fake_agents, monkeypatch, h, exp
                                           in_git=False)[0]
     if h == "codex":
         for call in (first, second):
-            assert call["argv"][call["argv"].index("-m") + 1] == "gpt-6.3-astra"
-            assert 'model_reasoning_effort="medium"' in call["argv"]
+            assert call["argv"][call["argv"].index("-m") + 1] == "gpt-6.2-sol"
+            assert 'model_reasoning_effort="high"' in call["argv"]
             assert 'approval_policy="on-request"' in call["argv"]
             assert 'approvals_reviewer="auto_review"' in call["argv"]
     brief_at = first["prompt"].index(f"Brief for labctl run {d.name}:")
@@ -361,7 +361,7 @@ def test_attach(root, tmp_path, fake_agents):
     assert main(["attach", "att"]) == 0
     manager, experimenter = fake_agents()
     assert manager["argv"] == ["opencode", "-s", "ses_m"]
-    assert experimenter["argv"] == ["codex", "resume", "-m", "gpt-6.3-astra", "-c", 'model_reasoning_effort="medium"',
+    assert experimenter["argv"] == ["codex", "resume", "-m", "gpt-6.2-sol", "-c", 'model_reasoning_effort="high"',
                                     "thread-9"]
     assert experimenter["cwd"] == str(tmp_path)
     plain = run_with(root, tmp_path, name="plain")
